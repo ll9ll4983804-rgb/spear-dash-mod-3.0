@@ -3,7 +3,7 @@
   "id": "spear_dash_mod",
   "version": "${version}",
   "name": "Spear Dash Mod",
-  "description": "Client-side spear lunge dash helper and hotbar slot toggle for Minecraft 26.2.",
+  "description": "Client-side spear lunge dash helper and hotbar slot toggle for Minecraft 26.4.",
   "authors": [
     "Ayman"
   ],
@@ -13,10 +13,17 @@
       "com.ayman.speardash.SpearDashClientMod"
     ]
   },
+  "mixins": [
+    {
+      "config": "spear_dash_mod.client.mixins.json",
+      "environment": "client"
+    }
+  ],
   "depends": {
-    "fabricloader": ">=0.19.3",
+    "fabricloader": ">=0.20.1",
     "fabric-api": "*",
-    "minecraft": "~26.2",
-    "java": ">=25"
+    "minecraft": "~26.4",
+    "java": ">=25",
+    "fabric-key-mapping-api-v1": "*"
   }
 }
