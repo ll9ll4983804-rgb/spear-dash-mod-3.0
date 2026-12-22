@@ -2,28 +2,21 @@ name: Build Spear Dash Mod
 
 on:
   push:
-    branches: ["**"]
+    branches: [ '**' ]
   workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
 
       - name: Set up JDK 25
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v3
         with:
-          java-version: "25"
-          distribution: "microsoft"
-
-      - name: Apply source update from ZIP
-        run: |
-          mkdir -p /tmp/spear-dash-update
-          unzip -q Spear-Dash-source-update.zip -d /tmp/spear-dash-update
-          cp -R /tmp/spear-dash-update/spear-dash-update/src/. src/
+          java-version: '25'
+          distribution: 'microsoft'
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
