@@ -7,13 +7,10 @@
   "authors": [],
   "contact": {},
   "license": "MIT",
-  "environment": "*",
+  "environment": "client",
   "entrypoints": {
-    "main": [
-      "com.speardash.SpearDashMod"
-    ],
     "client": [
-      "com.speardash.SpearDashClient"
+      "com.ayman.speardash.SpearDashClientMod"
     ]
   },
   "mixins": [],
