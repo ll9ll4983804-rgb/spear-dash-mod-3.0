@@ -18,6 +18,17 @@ jobs:
           java-version: '25'
           distribution: 'microsoft'
 
+      # build.gradle needs a Fabric API version; pick the newest one made for this Minecraft version.
+      - name: Pick Fabric API version
+        run: |
+          MC=$(grep '^minecraft_version=' gradle.properties | cut -d= -f2)
+          API=$(curl -fsSL https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/maven-metadata.xml \
+            | grep -o "<version>[^<]*+${MC}</version>" | sed 's/<[^>]*>//g' | sort -V | tail -1)
+          echo "Minecraft $MC -> Fabric API $API"
+          if [ -z "$API" ]; then echo "No Fabric API found for $MC"; exit 1; fi
+          sed -i '/^fabric_api_version=/d' gradle.properties
+          echo "fabric_api_version=$API" >> gradle.properties
+
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
