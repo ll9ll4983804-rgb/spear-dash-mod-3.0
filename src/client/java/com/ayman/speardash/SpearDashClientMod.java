@@ -10,6 +10,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -124,8 +125,8 @@ public class SpearDashClientMod implements ClientModInitializer {
         if (stack.isEmpty()) {
             return false;
         }
-        // Registered name looks like "minecraft:iron_spear".
-        return stack.getItemHolder().getRegisteredName().endsWith("_spear");
+        // Item id path looks like "iron_spear".
+        return BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath().endsWith("_spear");
     }
 
     private static boolean isLungeSpear(ItemStack stack) {
